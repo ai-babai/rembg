@@ -1,0 +1,35 @@
+[
+  {
+    "id": "cat",
+    "author": "Thebombzen",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Housecat_Grooming_Itself.webm",
+    "source_sha256": "7b316bd3363236389587473f66b6711119818483f9eddc924c0989ca47767ea9",
+    "source_page": "https://commons.wikimedia.org/w/index.php?title=File:Housecat_Grooming_Itself.webm&oldid=1303934040",
+    "clip_sha256": "929341d4243389d7969a2fc3e4c26115360121392ac94749428677699d1cdc33",
+    "encode": "ffmpeg -hide_banner -loglevel error -nostdin -n -hwaccel none -threads 2 -i source/cat.webm -map 0:v:0 -an -map_metadata -1 -filter_threads 1 -vf 'trim=start=2.500:end=4.500,setpts=PTS-STARTPTS,fps=12:start_time=0:round=near,scale=640:360:flags=lanczos,setsar=1' -frames:v 24 -fps_mode passthrough -c:v libx264 -preset slow -crf 15 -bf 0 -threads 2 -pix_fmt yuv420p -metadata title='Housecat Grooming Itself' -metadata artist='Thebombzen' -metadata comment='Source https://commons.wikimedia.org/w/index.php?title=File:Housecat_Grooming_Itself.webm&oldid=1303934040 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ | Edited: trimmed 2.500-4.500 s, scaled to 640x360, sampled at 12 fps, video only.' -stats_mux_pre cat.pts.txt -stats_mux_pre_fmt '{ptsi} {pts} {tb}' -video_track_timescale 12000 -movflags +faststart cat.mp4"
+  },
+  {
+    "id": "jellyfish",
+    "author": "Nesnad",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Brown_jellyfish_-_Tokyosealifepark_-_2019_1_8.webm",
+    "source_sha256": "334c49df6436d68269ebdd4e558e94a2c9c8128f546915dc2ce23363f8766917",
+    "source_page": "https://commons.wikimedia.org/w/index.php?title=File:Brown_jellyfish_-_Tokyosealifepark_-_2019_1_8.webm&oldid=1099431550",
+    "clip_sha256": "3831a9d6b4d56cb2fc87c7eba017c8ab95e19faf7ec8db7fa584912185b0dae7",
+    "encode": "ffmpeg -hide_banner -loglevel error -nostdin -n -hwaccel none -threads 2 -i source/jellyfish.webm -map 0:v:0 -an -map_metadata -1 -filter_threads 1 -vf 'trim=start=4.500:end=6.500,setpts=PTS-STARTPTS,fps=12:start_time=0:round=near,scale=640:360:flags=lanczos,setsar=1' -frames:v 24 -fps_mode passthrough -c:v libx264 -preset slow -crf 15 -bf 0 -threads 2 -pix_fmt yuv420p -metadata title='Brown jellyfish - Tokyosealifepark - 2019 1 8' -metadata artist='Nesnad' -metadata comment='Source https://commons.wikimedia.org/w/index.php?title=File:Brown_jellyfish_-_Tokyosealifepark_-_2019_1_8.webm&oldid=1099431550 | CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ | Edited: trimmed 4.500-6.500 s, scaled to 640x360, sampled at 12 fps, video only.' -stats_mux_pre jellyfish.pts.txt -stats_mux_pre_fmt '{ptsi} {pts} {tb}' -video_track_timescale 12000 -movflags +faststart jellyfish.mp4"
+  },
+  {
+    "id": "butterfly",
+    "author": "Phonon.b",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Eurema_mandarina_flying_x40_SlowMotion1.webm",
+    "source_sha256": "9d779ccb73e2ec6f10ed459dbc7b7fbb8195a6cb28d3c794ca6a807e8386d0ec",
+    "source_page": "https://commons.wikimedia.org/w/index.php?title=File:Eurema_mandarina_flying_x40_SlowMotion1.webm&oldid=1246692844",
+    "clip_sha256": "4a79ef5f5855fa12357e85ecbcb113bf3e042980c49a12b615bb8db33f97fb45",
+    "encode": "ffmpeg -hide_banner -loglevel error -nostdin -n -hwaccel none -threads 2 -i source/butterfly.webm -map 0:v:0 -an -map_metadata -1 -filter_threads 1 -vf 'trim=start=6.500:end=8.500,setpts=PTS-STARTPTS,fps=12:start_time=0:round=near,scale=640:360:flags=lanczos,setsar=1' -frames:v 24 -fps_mode passthrough -c:v libx264 -preset slow -crf 15 -bf 0 -threads 2 -pix_fmt yuv420p -metadata title='Eurema mandarina flying x40 SlowMotion1' -metadata artist='Phonon.b' -metadata comment='Source https://commons.wikimedia.org/w/index.php?title=File:Eurema_mandarina_flying_x40_SlowMotion1.webm&oldid=1246692844 | CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ | Edited: trimmed 6.500-8.500 s, scaled to 640x360, sampled at 12 fps, video only.' -stats_mux_pre butterfly.pts.txt -stats_mux_pre_fmt '{ptsi} {pts} {tb}' -video_track_timescale 12000 -movflags +faststart butterfly.mp4"
+  }
+]
