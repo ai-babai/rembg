@@ -1,6 +1,6 @@
 # Open BEN3 and BiRefNet-general in rembg
 
-[Six-second comparison video](comparison.mp4) · [Full measurements](measurements.json) · [Integration commit](https://github.com/ai-babai/rembg/commit/be22fc7ef4127267eb3e30b1df7f9e2c7b8eff54)
+[Six-second comparison video](comparison.mp4) · [Full measurements](measurements.json) · [Integration commit](https://github.com/ai-babai/rembg/commit/dc6bdd694026d40df2154060c7f05f393f716334)
 
 ![Five equally spaced sample frames per scene, showing source, BEN3 and BiRefNet-general over blue](comparison.jpg)
 
@@ -13,16 +13,16 @@ Each model processed all three clips through FFmpeg and `rembg b`. Each clip has
 | Peak device memory sampled every 100 ms | 7,415 MiB | 15,615 MiB |
 | Peak process RSS | 1,513 MiB | 2,041 MiB |
 
-ONNX Runtime 1.23.2 CUDA, Python 3.12.3, `OMP_NUM_THREADS=2`, default provider settings. Times cover the in-memory `remove(..., only_mask=True)` call, including image preparation and returning the mask to the host. Each model ran in a fresh process for each clip. Warm times use frames 2–24 from each clip (69 samples). Peak memory includes the first frame. Encoding, downloading and model loading are outside the timing interval.
+ONNX Runtime 1.23.2 CUDA, Python 3.12.3, `OMP_NUM_THREADS=2`, default provider settings. Times cover the in-memory `remove(..., only_mask=True)` call, including image preparation and returning the mask to the host. Each model ran in a fresh process for each clip. The GPU measurements used [the inference commit](https://github.com/ai-babai/rembg/commit/be22fc7ef4127267eb3e30b1df7f9e2c7b8eff54). The follow-up changes OpenCV and cache handling at session construction. Warm times use frames 2–24 from each clip (69 samples). Peak memory includes the first frame. Encoding, downloading and model loading are outside the timing interval.
 
-The cat illustrates a trade-off: BEN3 retains the rim of the bed with the animal, while BiRefNet drops more of the bed and leaves a detached piece in some frames. On the jellyfish, BiRefNet carries more dark background into the composite along the tentacles. The yellow wings look similar on both. These clips have no ground-truth alpha. The JSON includes a temporal proxy: the mean absolute frame-to-frame change in alpha on the union of both models’ edges, restricted to 5 × 5 neighborhoods where RGB changes by at most 8/255. A consistently wrong mask can also score well.
+The cat illustrates a trade-off: BEN3 retains the rim of the bed with the animal, while BiRefNet drops more of the bed and leaves a detached piece in some frames. On the jellyfish, BiRefNet carries more dark background into the composite along the tentacles. The yellow wings look similar on both; BEN3 drops thin antennae on frames 000–001. These clips have no ground-truth alpha. The JSON includes a temporal proxy: the mean absolute frame-to-frame change in alpha on the union of both models’ edges, restricted to 5 × 5 neighborhoods where RGB changes by at most 8/255. A consistently wrong mask can also score well. Both model runs used the same Linux FFmpeg 6.1.1 decoder. The display panels and stable-RGB metric use a macOS FFmpeg 8.1 decode of the same clips; their RGB bytes differ across builds.
 
 ## Repeat the frame comparison
 
 Install the integration branch with the extras for your backend (use `cpu` for CPU inference).
 
 ```sh
-pip install 'rembg[gpu,cli,ben3] @ git+https://github.com/ai-babai/rembg.git@be22fc7ef4127267eb3e30b1df7f9e2c7b8eff54'
+pip install 'rembg[gpu,cli,ben3] @ git+https://github.com/ai-babai/rembg.git@dc6bdd694026d40df2154060c7f05f393f716334'
 rembg d ben3 birefnet-general
 ```
 
